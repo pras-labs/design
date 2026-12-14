@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <path fill="#0B6F63" d="M614 110L919 295V669L614 854L334.3 684.1A29 29 0 0 0 309 640V295Z"/>
+  <path d="M339.8 687.7L614 854L919 669V295L614 110L309 295V633" fill="none" stroke="#084F47" stroke-width="21" stroke-linejoin="round"/>
+  <path d="M320 301.5L614 479.5L908 301.5M614 479.5V842" fill="none" stroke="#35D0C0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M614 479.5V122M614 479.5L908 658M614 479.5L515 539.5" fill="none" stroke="#35D0C0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="18 18"/>
+  <path fill="#35D0C0" fill-opacity="0.14" d="M309.5 423L516 546V793L309.5 915.5L103 793V546ZM280.5 669a29 29 0 1 0 58 0a29 29 0 1 0 -58 0Z" fill-rule="evenodd"/>
+  <path d="M309.5 423L516 546V793L309.5 915.5L103 793V546Z" fill="none" stroke="#084F47" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309.5 629V423M343 689L516 793" fill="none" stroke="#084F47" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 649L103 546M343 649L516 546M309.5 708V915.5" fill="none" stroke="#084F47" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 689L112 788" fill="none" stroke="#084F47" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 22"/>
+  <path d="M309.5 423L516 546V793L309.5 915.5L103 793V546Z" fill="none" stroke="#35D0C0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M309.5 629V423M343 689L516 793" fill="none" stroke="#35D0C0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 649L103 546M343 649L516 546M309.5 708V915.5" fill="none" stroke="#35D0C0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 689L112 788" fill="none" stroke="#35D0C0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 22"/>
+  <path d="M269.75 669a39.75 39.75 0 1 0 79.5 0a39.75 39.75 0 1 0 -79.5 0Z" fill="none" stroke="#084F47" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M269.75 669a39.75 39.75 0 1 0 79.5 0a39.75 39.75 0 1 0 -79.5 0Z" fill="none" stroke="#35D0C0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>

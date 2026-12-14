@@ -25,6 +25,7 @@ but human. Terminal-meets-editorial. Not flashy.
   classes, Nav, Footer and panel rules, hero cursor); `theme.js` (theme helpers, the no-flash script
   and the no-JavaScript rule)
 - `guidelines/`: foundation specimen cards (Colors, Type, Spacing, Brand)
+- `assets/`: the author headshot and `assets/logo/` (the mark as SVG, the favicon set, the apple-touch icon, the avatar and the social image, plus `build.py` to regenerate the rasters)
 - `ui_kits/blog-post/`: full article page (primary surface)
 - `ui_kits/homepage/`: hero + writing feed
 - `ui_kits/search/`: search form + results
@@ -48,7 +49,7 @@ One site, two written forms, and they are not interchangeable.
 
 - **Plain text: "Pras' Labs".** Everywhere the name is read or parsed as text: the browser tab, the RSS channel title, `og:site_name`, structured data, alt text. Page titles are "Page title | Pras' Labs".
 - **Long form: "Pras' Labs: The Hands-On Engineer".** On the home page only: its `<title>`, `og:title` and `twitter:title`, which are kept identical so a link preview matches the tab. In structured data it is the `WebSite` `alternateName`; the `name` stays "Pras' Labs". On every other page `og:title` and `twitter:title` are the page's own title without the " | Pras' Labs" suffix, because `og:site_name` already puts the site name next to it in the preview. That is the one place a preview differs from the tab, and the reason is the site name appearing twice. The long form is used nowhere else.
-- **Wordmark: `~/pras-labs`.** A visual mark: set in `mono`, with the `~/` in `accent`. It appears in the Nav and nowhere in plain text. The `~/` is typography, and it reads badly in a tab, a feed reader or a screen reader's list of links, so it never goes into a title, feed or preview.
+- **Wordmark: `~/pras-labs`.** A visual mark: set in `mono`, with the `~/` in `accent`. It appears in the Nav and nowhere in plain text. The `~/` is typography, and it reads badly in a tab, a feed reader or a screen reader's list of links, so it never goes into a title, feed or preview. The logo mark does not replace it and is not part of the Nav (see Logo).
 - **Copyright holder: the author.** "© 2026 Prasetiyo Hadi Purwoko", in the Footer. The holder is a person, not the site name.
 
 ## Visual foundations
@@ -61,7 +62,7 @@ One site, two written forms, and they are not interchangeable.
 - **Spacing.** 4px base scale (`space-1` through `space-10`, 4px–128px). The reading column caps at `content-width` (700px); diagrams, tables, and comparison layouts use the wider `content-width-wide` (1040px) column instead of stretching prose.
 - **Corners & elevation.** Use only `radius-sm`/`radius-md`/`radius-lg` (4/8/12px) for containers. `radius-full` is reserved for `Tag` chips and the `AuthorBio` avatar. Never apply a pill radius to a card, button, or panel. Most surfaces are distinguished by a 1px hairline border, not a shadow; reserve `shadow-sm`/`shadow-md` for genuinely raised surfaces (hover lift, floating CTAs).
 - **Borders.** `border-hairline` (~10% opacity) separates content sections: post-list dividers (`PostCard`), the `Nav` underline rule. `border-strong` (~20% opacity) frames non-interactive containers: cards, `CodeBlock`, `ConsultCTA`. These frames are decorative. The boundary of anything you can click uses `border-control` (40% opacity in dark, 55% in light; 3.3:1 and 3.8:1 or better): the secondary `Button` outline and the inactive `Tag` outline. The active `Tag` and the `ConsultCTA` link use `accent-border`, set to clear 3:1 as well.
-- **No decorative motifs.** No rounded-card-with-colored-left-border pattern, no bluish-purple gradients, no illustration and no decorative photography (the one photograph is the author headshot in `AuthorBio`): this is a text-and-code brand. The one sanctioned decorative element is a terminal prompt line (`prasetiyo@bandung:~$`) ending in a block cursor, used once in the homepage hero. Its job is to tell an engineer reader in the first second that this is written by someone who works in terminals. The cursor blinks three times (`animation: blink 1s steps(1) 3`), then stays solid, and never blinks under `prefers-reduced-motion: reduce`. It is the one exception to the color-only motion rule below. Never repeat it as a recurring gimmick elsewhere.
+- **No decorative motifs.** No rounded-card-with-colored-left-border pattern, no bluish-purple gradients, no illustration and no decorative photography (the one photograph is the author headshot in `AuthorBio`; the logo mark is a brand asset, see Logo): this is a text-and-code brand. The one sanctioned decorative element is a terminal prompt line (`prasetiyo@bandung:~$`) ending in a block cursor, used once in the homepage hero. Its job is to tell an engineer reader in the first second that this is written by someone who works in terminals. The cursor blinks three times (`animation: blink 1s steps(1) 3`), then stays solid, and never blinks under `prefers-reduced-motion: reduce`. It is the one exception to the color-only motion rule below. Never repeat it as a recurring gimmick elsewhere.
 - **Hover/press states.** Transitions stay fast (120–200ms) and limited to color, background-color and border-color. No scale/shrink transforms, no shadow pop on press. Press shows the same state as hover. Three rules apply to every control:
   - **Press is instant.** Entering `:active` has no transition (`transition: none` on `:active`), and the fade runs only on release. A 100ms tap then shows the full pressed state; with a 120ms transition on the way in, it never reached it. Do not set a transition inline on a control: an inline style cannot be switched off on `:active`.
   - **Hover only where hover exists.** The hover state is limited to devices that can hover (`@media (hover: hover)`), so a tap never leaves a sticky hover state. Press (`:active`) is not limited. Inline styles cannot express `:hover`, so the states live in `components/core/core.css`.
@@ -183,11 +184,21 @@ No icon set or icon font is part of this system. The design leans on typography 
 
 ## Assets
 
-No logo was provided. The wordmark is set in type (`~/pras-labs` in JetBrains
-Mono, with `~/` in `accent`) wherever a mark would normally go; never draw or invent
-a logotype. The author headshot lives at `assets/pras.jpg` (user-provided) and is used
-only in bio blocks. No other visual assets (illustrations, diagrams-as-images) exist
-in this system; the brand is intentionally text/code-first.
+The author headshot lives at `assets/pras.jpg` (user-provided) and is used only in bio blocks. The logo mark is in `assets/logo/` (see Logo). No other visual assets (illustrations, diagrams-as-images) exist in this system; the brand is otherwise text/code-first.
+
+## Logo
+
+The mark is two isometric cubes, a large solid one and a small outlined one with a ring where its edges meet, drawn in teal. It is a brand asset for places that need a picture, not decoration inside pages. The wordmark `~/pras-labs` (see Naming) is still the identity in the Nav and in text. The mark is not a replacement for it and has no letters in it.
+
+- **Files** (`assets/logo/`): `pras-labs-mark.svg` (the full mark, for 64px and up), `pras-labs-favicon.svg` (a simplified mark for 16 to 48px: thicker strokes, no dashed lines, no ring, a tighter crop), `favicon-16x16.png`, `favicon-32x32.png`, `favicon-48x48.png`, `favicon.ico` (16, 32 and 48 in one file), `apple-touch-icon.png` (180px on the light `bg`), `avatar-512.png` (512px on the light `bg`, inside a circle crop) and `og-image.png` (1200 x 630 on the light `bg`, mark only). The rasters are generated from the two SVGs by `python3 assets/logo/build.py` (needs Playwright with Chromium and Pillow). Change the SVGs, run the script, commit both.
+- **Colors.** Three, all accent tokens: `#0B6F63` (`accent`, light theme) for the large cube, `#084F47` (`accent-strong`, light theme) for the outlines, `#35D0C0` (`accent`, dark theme) for the inner lines and the small cube. There is one mark for both themes, not two. If the accent tokens change, the mark changes with them: edit the three values in both SVGs and rebuild.
+- **Where it goes.** Browser tab (favicon set), the iOS home screen (`apple-touch-icon.png`), social previews (`og-image.png`), avatars on other services (`avatar-512.png`), and repository READMEs. **Where it does not go:** the Nav, the Footer, page titles, feeds or running text. Inside a page it would be a second brand color and a second logo next to the wordmark, and at the Nav's size the small cube is gone anyway (see Size).
+- **Size.** The full mark from 64px up. Below 64px, always use the favicon variant: at 32px the full mark's small cube almost disappears. The favicon variant is for 16 to 48px; above that use the full mark.
+- **Clear space.** At least one eighth of the mark's width on every side, with no text, edge or other graphic inside it. `apple-touch-icon.png`, `avatar-512.png` and `og-image.png` already include it.
+- **Never.** Recolor it, change the three colors, redraw or retrace it, rotate or skew it, add a shadow, glow, gradient or outline, put it on a busy photo, stretch it, or crop it to a part. Do not put text in the mark. Do not put the mark and the wordmark side by side as a lockup: no lockup exists.
+- **Alt text.** Next to the site name or the wordmark it is decorative: `alt=""`. Alone, as an image, `alt="Pras' Labs"`.
+- **Known limit: dark browser tabs.** The large cube's `#0B6F63` is 3.06:1 on the dark page `bg` but only 2.7:1 on a dark Chrome tab strip and 2.0:1 on a dark active tab (approximate stand-in colors, not measured from a browser). On such a tab the bright `#35D0C0` lines carry the shape, and the mark reads dimmer than on a light tab. A favicon that adapts with `prefers-color-scheme` inside the SVG would fix it but would add colors to the mark; it is not done.
+- **Check before changing.** The mark was traced from the author's own raster logo (2026-12-14), and the outer silhouette follows the original to within about 2 units of 1024. The source raster is not part of this system. Whether the mark is distinct from other marks has not been checked.
 
 ## Notes / open questions for iteration
 
