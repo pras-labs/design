@@ -33,11 +33,11 @@
   --text-tertiary: #8D8474;          /* 5.0:1 on bg, 4.6:1 on surface. Not for surface-hover or surface-2 (4.2 and 4.4:1) */
   --text-on-accent: #0B1210;
 
-  /* Accent: terminal prompt teal. For things you can act on and the current state only. */
-  --accent: #35D0C0;
-  --accent-strong: #57E0D2;
-  --accent-dim: #35D0C026;
-  --accent-border: #35D0C088;        /* clears 3:1 */
+  /* Accent: logo blue. For things you can act on and the current state only. */
+  --accent: #58A3EA;
+  --accent-strong: #CDE4FB;
+  --accent-dim: #58A3EA26;
+  --accent-border: #58A3EAB8;        /* clears 3:1 */
   --focus-ring: var(--accent);       /* 2px solid, 2px offset, on :focus-visible */
 
   /* Secondary accent: warm human touch (author notes, asides) */
@@ -90,12 +90,12 @@
     --text-primary: #1C1A15;
     --text-secondary: #625B4C;
     --text-tertiary: #6F6757;          /* 5.3:1 on bg */
-    --text-on-accent: #FFFFFF;         /* 6.1:1 on accent */
+    --text-on-accent: #FFFFFF;         /* 6.4:1 on accent */
 
-    --accent: #0B6F63;                 /* 5.8:1 on bg, used for text and fills alike */
-    --accent-strong: #084F47;
-    --accent-dim: #0B6F631A;
-    --accent-border: #0B6F63BB;
+    --accent: #1460AC;                 /* 6.0:1 on bg, used for text and fills alike */
+    --accent-strong: #0A2F52;
+    --accent-dim: #1460AC1A;
+    --accent-border: #1460ACC0;
     --focus-ring: var(--accent);
 
     --accent-warm: #925320;            /* 5.7:1 on bg, 5.0:1 on its own tint */
@@ -145,10 +145,10 @@
   --text-tertiary: #6F6757;
   --text-on-accent: #FFFFFF;
 
-  --accent: #0B6F63;
-  --accent-strong: #084F47;
-  --accent-dim: #0B6F631A;
-  --accent-border: #0B6F63BB;
+  --accent: #1460AC;
+  --accent-strong: #0A2F52;
+  --accent-dim: #1460AC1A;
+  --accent-border: #1460ACC0;
   --focus-ring: var(--accent);
 
   --accent-warm: #925320;
@@ -200,10 +200,10 @@
     --text-tertiary: #6F6757;
     --text-on-accent: #FFFFFF;
 
-    --accent: #0B6F63;
-    --accent-strong: #084F47;
-    --accent-dim: #0B6F631A;
-    --accent-border: #0B6F63BB;
+    --accent: #1460AC;
+    --accent-strong: #0A2F52;
+    --accent-dim: #1460AC1A;
+    --accent-border: #1460ACC0;
     --focus-ring: var(--accent);
 
     --accent-warm: #925320;
