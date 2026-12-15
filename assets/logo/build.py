@@ -7,17 +7,19 @@ Needs: playwright (with Chromium) and pillow.
 Inputs (the only sources of truth):
   pras-labs-mark.svg     full mark, 64px and up
   pras-labs-favicon.svg  simplified mark, 16 to 48px
+  fonts/plus-jakarta-sans-latin-700-normal.woff2  `heading` family (OFL, see fonts/OFL.txt), for the name in og-image.png
 
 Outputs, all written next to this file:
   favicon-16x16.png, favicon-32x32.png, favicon-48x48.png, favicon.ico  (transparent)
   apple-touch-icon.png  180x180 on the light `bg` (iOS fills transparency with black)
   avatar-512.png        512x512 on the light `bg`, mark inside the circle crop
-  og-image.png          1200x630 on the light `bg`, mark only (no wordmark in previews)
+  og-image.png          1200x630 on the light `bg`: the mark and the name "Pras\u2019 Labs" side by side
 
 The mark uses three colors that are accent tokens: #0B6F63 (accent, light),
 #084F47 (accent-strong, light), #35D0C0 (accent, dark). If those tokens change,
 change the SVGs by hand and run this script again.
 """
+import base64
 import io
 import struct
 import urllib.parse
@@ -28,6 +30,30 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 BG = (0xFB, 0xF9, 0xF4)  # `bg`, light theme
+TEXT = "#1C1A15"  # `text-primary`, light theme
+NAME = "Pras\u2019 Labs"  # plain-text name with a typographic apostrophe
+
+
+def render_og(page, svg_bytes, font_bytes):
+    """1200x630 social image: mark (300px box) and the name in `heading` 700, 108px."""
+    svg = base64.b64encode(svg_bytes).decode()
+    font = base64.b64encode(font_bytes).decode()
+    page.set_viewport_size({"width": 1200, "height": 630})
+    page.set_content(
+        "<style>"
+        f"@font-face{{font-family:PJS;font-weight:700;src:url(data:font/woff2;base64,{font})}}"
+        f"body{{margin:0;width:1200px;height:630px;background:rgb{BG};display:flex;"
+        f"align-items:center;justify-content:center;color:{TEXT};font-family:PJS}}"
+        ".h{display:flex;align-items:center;gap:48px}"
+        ".h img{width:300px;height:300px}"
+        ".h span{font-weight:700;font-size:108px;letter-spacing:-0.02em}"
+        "</style>"
+        f'<div class="h"><img src="data:image/svg+xml;base64,{svg}"><span>{NAME}</span></div>'
+    )
+    page.evaluate("document.fonts.ready")
+    page.wait_for_timeout(400)
+    assert page.evaluate("document.fonts.check('700 40px PJS')"), "heading font did not load"
+    return Image.open(io.BytesIO(page.screenshot())).convert("RGB")
 
 
 def render(page, svg_text, size):
@@ -84,11 +110,16 @@ def main():
         write_ico(HERE / "favicon.ico", icons)
 
         big = render(page, full, 1024)
+        og = render_og(
+            page,
+            (HERE / "pras-labs-mark.svg").read_bytes(),
+            (HERE / "fonts" / "plus-jakarta-sans-latin-700-normal.woff2").read_bytes(),
+        )
         browser.close()
 
     fit(big, (180, 180), 122, 122, BG).save(HERE / "apple-touch-icon.png")
     fit(big, (512, 512), 300, 300, BG).save(HERE / "avatar-512.png")
-    fit(big, (1200, 630), 380, 380, BG).save(HERE / "og-image.png")
+    og.save(HERE / "og-image.png")
 
 
 if __name__ == "__main__":
